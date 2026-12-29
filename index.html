@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nossa História — a história de vocês vira um jogo para dois</title>
+<meta name="description" content="Uma carta que abre no celular e um jogo para dois, feito com a história do casal.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--velvet:#1b0912;--wine:#4a1430;--paper:#fbf1e4;--ink:#3a1224;--cream:#fbeee6;--soft:#d9bfb8;--gold:#dcb682;--rose:#eaa0b2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--velvet);color:var(--cream);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:14px}
+h3{font-size:1.45rem}
+em{color:var(--rose);font-style:italic}
+a{color:inherit}
+.hand{font-family:Caveat,cursive;color:var(--gold);font-size:1.5rem}
+.btn{display:inline-block;padding:15px 26px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:800;text-decoration:none}
+.btn.ghost{background:none;color:var(--cream);border:1px solid rgba(220,182,130,.5)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.draft{background:var(--gold);color:var(--ink);text-align:center;font-size:.85rem;font-weight:800;padding:6px}
+
+header{background:radial-gradient(800px 500px at 75% 10%,#5a1a3a,transparent 65%)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero p{color:var(--soft);max-width:30em;margin:18px 0 28px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.phone{justify-self:center;width:min(330px,100%);aspect-ratio:9/18.5;border-radius:44px;padding:10px;background:#0b0408;border:1px solid rgba(220,182,130,.45);box-shadow:0 30px 70px rgba(0,0,0,.6);transform:rotate(2deg)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:var(--velvet)}
+.cap{text-align:center;margin-top:14px}
+
+section{padding:70px 0}
+.paper{background:var(--paper);color:var(--ink)}
+.paper .hand{color:#8a3a55}
+.paper em{color:#a13a5c}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:30px;counter-reset:n;list-style:none}
+.how li{counter-increment:n;border-top:1px solid #c9a98f;padding-top:16px}
+.how li::before{content:counter(n);font:300 3rem/1 Fraunces,serif;color:#a13a5c;display:block;margin-bottom:8px}
+
+/* os três pacotes: três cartas, cada uma maior que a anterior */
+.letters{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:end;margin-top:54px}
+.l{position:relative;background:var(--paper);color:var(--ink);border-radius:6px;padding:30px 24px 26px;box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.l::before{content:"♥";position:absolute;top:-19px;left:50%;margin-left:-19px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9758d,#8a2440);color:#f4d9a8;display:grid;place-items:center;box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.l:nth-child(1){min-height:400px;transform:rotate(-1.2deg)}
+.l:nth-child(2){min-height:450px}
+.l:nth-child(3){min-height:500px;transform:rotate(1.2deg)}
+.l .price{font:400 2.7rem/1 Fraunces,serif;margin:14px 0 2px}
+.l .once{font-size:.85rem;color:#7d5262}
+.l ul{list-style:none;margin:18px 0 22px}
+.l li{padding:8px 0;border-bottom:1px dashed #d3b8a2;font-size:.95rem}
+.l .btn{margin-top:auto;text-align:center;background:var(--wine);color:var(--cream)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.two ul{padding-left:20px}.two li{margin:8px 0}
+details{border-top:1px solid rgba(220,182,130,.3);padding:16px 0}
+summary{cursor:pointer;font-weight:800}
+details p{color:var(--soft);margin-top:8px}
+.end{text-align:center}
+.pets{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-bottom:18px}
+.pets img{height:96px;width:auto}
+footer{padding:26px;text-align:center;color:var(--soft);font-size:.85rem}
+@media (max-width:820px){
+  .hero,.two,.how,.letters{grid-template-columns:1fr}
+  .l:nth-child(n){min-height:0;transform:none}
+  .letters{gap:44px}
+}
+</style>
+</head>
+<body>
+<div class="draft" id="draft">RASCUNHO — falta o número do WhatsApp</div>
+
+<header>
+  <div class="w hero">
+    <div>
+      <p class="hand">um presente para abrir a dois</p>
+      <h1>A história de vocês vira <em>um jogo</em></h1>
+      <p>Chega como uma carta no celular. Dentro dela, os momentos do casal viram capítulos: cada um responde escondido e descobre o que o outro lembrou.</p>
+      <div class="acts"><a class="btn" href="#pacotes">Ver os pacotes</a><a class="btn ghost" href="https://savio13-desig.github.io/nossa-historia-demo/" target="_blank" rel="noopener">Abrir a demonstração</a></div>
+    </div>
+    <div>
+      <div class="phone"><iframe src="https://savio13-desig.github.io/nossa-historia-demo/" title="Demonstração do jogo com um casal fictício" loading="lazy"></iframe></div>
+      <p class="cap hand">pode tocar no lacre, é de verdade</p>
+    </div>
+  </div>
+</header>
+
+<section class="paper">
+  <div class="w">
+    <p class="hand">do pedido ao presente</p>
+    <h2>Como a carta <em>fica pronta</em></h2>
+    <ol class="how">
+      <li><h3>A história</h3><p>Uma ficha com os momentos marcantes, as piadas internas, as fotos e a carta escrita com as suas palavras.</p></li>
+      <li><h3>A criação</h3><p>Os capítulos, as perguntas e os cenários são montados para o casal. A prévia vai para aprovação antes da entrega.</p></li>
+      <li><h3>A entrega</h3><p>Um link privado. É abrir, convidar o outro e jogar, sem instalar aplicativo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pacotes">
+  <div class="w">
+    <p class="hand">três tamanhos de carta</p>
+    <h2>Escolha o <em>presente</em></h2>
+    <div class="letters">
+      <article class="l"><h3>A Cartinha</h3><p class="price">R$ 29,90</p><p class="once">pagamento único</p>
+        <ul><li>Envelope que abre com o lacre</li><li>Bichinhos de pelúcia animados</li><li>A sua mensagem</li></ul>
+        <a class="btn" data-pack="A Cartinha (R$ 29,90)" href="#">Pedir a Cartinha</a></article>
+      <article class="l"><h3>Nossa História</h3><p class="price">R$ 89,90</p><p class="once">pagamento único</p>
+        <ul><li>Tudo da Cartinha</li><li>Jogo para dois em 7 capítulos</li><li>Fotos do casal nos momentos</li><li>Capítulos sobre o futuro</li><li>Carta final</li></ul>
+        <a class="btn" data-pack="Nossa História (R$ 89,90)" href="#">Pedir este pacote</a></article>
+      <article class="l"><h3>Com os bonecos de vocês</h3><p class="price">R$ 169,90</p><p class="once">pagamento único</p>
+        <ul><li>Tudo da Nossa História</li><li>Bonecos 3D parecidos com o casal</li><li>Pose de abraço quando as respostas combinam</li><li>Bonecos presentes em cada cenário</li></ul>
+        <a class="btn" data-pack="Com os bonecos (R$ 169,90)" href="#">Pedir com bonecos</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="w two">
+    <div>
+      <h2>O que vai <em>na ficha</em></h2>
+      <ul>
+        <li>Nomes ou apelidos</li>
+        <li>Como se conheceram e o primeiro encontro</li>
+        <li>De 3 a 5 momentos marcantes</li>
+        <li>A data especial e os sonhos do casal</li>
+        <li>Até 6 fotos</li>
+        <li>Para os bonecos: cabelo, barba, óculos e roupa preferida</li>
+      </ul>
+    </div>
+    <div>
+      <h2>As fotos e a <em>privacidade</em></h2>
+      <p>As informações e fotos são usadas só para criar o presente, com autorização de quem faz o pedido. O link não aparece em buscas e não é divulgado. Qualquer pessoa com o link consegue abrir, por isso vale guardar com carinho.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2>Perguntas <em>comuns</em></h2>
+    <details><summary>Precisa instalar alguma coisa?</summary><p>Não. O presente abre no navegador do celular ou do computador.</p></details>
+    <details><summary>Os dois precisam jogar ao mesmo tempo?</summary><p>Jogando cada um no seu celular, o melhor é os dois com o jogo aberto. Também dá para jogar juntos num celular só.</p></details>
+    <details><summary>Dá para fazer surpresa?</summary><p>Dá. Quem faz o pedido preenche a ficha e recebe o link para entregar quando quiser.</p></details>
+    <details><summary>Por quanto tempo fica no ar?</summary><p>Um ano a partir da entrega.</p></details>
+    <details><summary>Posso pedir ajustes?</summary><p>Sim, uma rodada de ajustes na prévia está incluída.</p></details>
+    <details><summary>Qual é o prazo?</summary><p>O prazo é combinado no pedido, antes do pagamento.</p></details>
+  </div>
+</section>
+
+<section class="end">
+  <div class="w">
+    <div class="pets"><img src="assets/gatinho.webp" alt=""><img src="assets/urso.webp" alt=""><img src="assets/coelho.webp" alt=""><img src="assets/cachorrinho.webp" alt=""></div>
+    <h2>Que momento de vocês <em>abre o jogo?</em></h2>
+    <p style="margin:0 0 24px;color:var(--soft)">A conversa começa por ele.</p>
+    <a class="btn" data-pack="" href="#">Chamar no WhatsApp</a>
+  </div>
+</section>
+
+<footer>Nossa História · presente digital para casais</footer>
+
+<script>
+var WHATSAPP = "5511942132445";// só números, com 55 e DDD. Ex.: 5511900000000
+if(WHATSAPP) document.getElementById('draft').remove();
+document.querySelectorAll('[data-pack]').forEach(function(a){
+  var p = a.dataset.pack;
+  var texto = p ? 'Oi! Quero saber do pacote ' + p + ' do Nossa História.' : 'Oi! Quero saber do Nossa História.';
+  a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto);
+  a.target = '_blank'; a.rel = 'noopener';
+});
+</script>
+</body>
+</html>
