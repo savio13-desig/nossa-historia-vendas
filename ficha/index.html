@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nossa História — ficha do pedido</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1b0912;color:#fbeee6;font:16px/1.55 system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 18px 60px}
+h1,h2{font-family:Georgia,serif;font-weight:400}
+h2{margin:30px 0 4px;color:#eaa0b2;font-size:1.3rem}
+label{display:block;margin-top:14px;font-weight:600}
+small{color:#d9bfb8;font-weight:400}
+input,textarea,select{width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid #7a4a5c;background:#2a101d;color:#fbeee6;font:inherit}
+textarea{min-height:76px}
+.ok{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.ok input{width:auto;margin-top:5px}
+button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:999px;background:#fbf1e4;color:#3a1224;font:700 1rem system-ui;cursor:pointer}
+#saida{display:none;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Conte a história de vocês</h1>
+<p>Preencha e toque em enviar. O WhatsApp abre com tudo escrito. As fotos vão na mesma conversa, depois do texto.</p>
+<form id="f">
+  <label>Pacote<select name="pacote"><option value="carta">A Cartinha — R$ 29,90</option><option value="jogo" selected>Nossa História — R$ 89,90</option><option value="bonecos">Com os bonecos de vocês — R$ 169,90</option></select></label>
+  <label>Seu nome ou apelido<input name="de" required maxlength="24"></label>
+  <label>Nome ou apelido de quem vai receber<input name="para" required maxlength="24"></label>
+  <label>Carta final <small>com as suas palavras</small><textarea name="carta" required maxlength="600"></textarea></label>
+
+  <div id="jogo">
+    <h2>Os momentos</h2>
+    <p><small>O primeiro é como se conheceram, o segundo o primeiro encontro. Preencha pelo menos três.</small></p>
+    <div id="momentos"></div>
+    <h2>A data e o futuro</h2>
+    <label>Data especial <small>ex.: 2 anos, 12/06</small><input name="data" maxlength="14"></label>
+  </div>
+
+  <label id="lb-bonecos">Como vocês são <small>cabelo, pele, barba, óculos, roupa (só para o pacote com bonecos)</small><textarea name="aparencia" maxlength="400"></textarea></label>
+  <label class="ok"><input type="checkbox" required><span>Autorizo o uso destas informações e fotos para criar o presente, e confirmo que a outra pessoa não se opõe.</span></label>
+  <button>Enviar pelo WhatsApp</button>
+</form>
+<textarea id="saida" readonly aria-label="Texto do pedido"></textarea>
+</main>
+<script>
+var WHATSAPP="5511942132445";
+var cenas=[["pc","Internet ou jogo"],["onibus","Ônibus, carro, caminho"],["sofa","Sofá, escola, trabalho"],["liberdade","Passeio na cidade"],["jacarei","Parque ou viagem"],["roda","Parque de diversões"],["alianca","Pedido ou aliança"],["festa","Festa ou comemoração"]];
+var padrao=["pc","onibus","sofa","liberdade","roda"], box=document.getElementById('momentos'), f=document.getElementById('f');
+padrao.forEach(function(c,i){
+  var n=i+1;
+  box.insertAdjacentHTML('beforeend','<label>Momento '+n+' — título<input name="t'+n+'" maxlength="30"></label><label>O que aconteceu<textarea name="h'+n+'" maxlength="180"></textarea></label><label>Cenário<select name="c'+n+'">'+cenas.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===c?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>');
+});
+function ajusta(){
+  var p=f.pacote.value;
+  document.getElementById('jogo').style.display=p==='carta'?'none':'';
+  document.getElementById('lb-bonecos').style.display=p==='bonecos'?'':'none';
+}
+f.pacote.onchange=ajusta; ajusta();
+f.onsubmit=function(e){
+  e.preventDefault();
+  var d=new FormData(f), v=function(k){return (d.get(k)||'').trim();};
+  var p={pacote:v('pacote'),de:v('de'),para:v('para'),carta:v('carta'),data:v('data'),aparencia:v('aparencia'),momentos:[]};
+  if(p.pacote!=='carta'){
+    for(var i=1;i<=5;i++) if(v('t'+i)&&v('h'+i)) p.momentos.push({titulo:v('t'+i),historia:v('h'+i),cena:v('c'+i)});
+    if(p.momentos.length<3){ alert('Preencha pelo menos três momentos, com título e o que aconteceu.'); return; }
+  }
+  var texto='Pedido Nossa História\n'+JSON.stringify(p);
+  var s=document.getElementById('saida'); s.value=texto; s.style.display='block';
+  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(texto),'_blank','noopener');
+};
+</script>
+</body>
+</html>
